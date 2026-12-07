@@ -4,11 +4,11 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto"
 
 **Tarea #:** 2 (Machine learning 1. Especialización de Big Data y Analytics)
 
-**Tema:** Optimización por gradiente descendente y clasificación de texto con datos reales (TF‑IDF disperso, modelos lineales, árboles, LSTM)
+**Tema:** Optimización por gradiente descendente y clasificación de texto con datos reales (TF‑IDF, modelos lineales, árboles, LSTM)
 
 **Fecha de entrega:** martes 15 de diciembre de 2026, 11:59 pm (hora de Colombia). Es la misma fecha de cierre de las dos competencias de Kaggle.
 
-**Objetivo:** Derivar e implementar desde cero el algoritmo de gradiente descendente para encontrar los parámetros de una señal. Construir un pipeline de clasificación de texto sobre ~78.000 contratos públicos reales (SECOP II), sin fuga de información y con representaciones dispersas. Comparar con rigor modelos lineales, de árboles y redes recurrentes.
+**Objetivo:** Derivar e implementar desde cero el algoritmo de gradiente descendente para encontrar los parámetros de una señal. Construir un pipeline de clasificación de texto sobre ~78.000 contratos públicos reales (SECOP II), sin fuga de información. Comparar con rigor modelos lineales, de árboles y redes recurrentes.
 
 **Entrega:** En el mismo repositorio de la Tarea 1 debe existir una carpeta llamada **tarea 2**, que a su vez debe incluir una carpeta **doc** con este documento con todas las respuestas, interpretaciones y gráficos. También debe incluir una carpeta **src** con los notebooks y el código utilizado. El audio generado (punto 1.5) va en la carpeta **tarea 2**. La cuenta **jdramirez** debe seguir siendo colaboradora del proyecto. Antes de que termine el día de entrega, envíe un correo electrónico con el commit que desea que sea calificado y su **nombre de usuario en Kaggle**. Las entregas por otro medio tienen una reducción de 0,5 puntos.
 
@@ -26,17 +26,19 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto"
 
 Estaba en un parque de la ciudad y escuché un ruido constante. Tomé el celular y grabé el sonido, pero la grabación tiene **ruido** y solo cubre el intervalo $x \in [0, 4\pi)$. El objetivo es encontrar la señal y **extrapolarla** al intervalo $[4\pi, 20\pi)$.
 
-**Competencia de Kaggle:** [*Descubrir senal sonido 2026*](https://www.kaggle.com/competitions/descubrir-senal-sonido-2026) (privada: entre con el enlace de invitación del correo del curso). Descargue `train.csv` (`example_id, x, TARGET`, donde `TARGET` es $y$) y `test.csv` (`example_id, x`). La métrica es **RMSE**.
+**Competencia de Kaggle:** *Descubrir senal sonido 2026*. La competencia es restringida: para participar, únase con este enlace de invitación: <https://www.kaggle.com/t/ed77bc440d4349fdbdb04cfeea830726>. Descargue `train.csv` (`example_id, x, TARGET`, donde `TARGET` es $y$) y `test.csv` (`example_id, x`). La métrica es **RMSE**.
 
 Cualquier sonido cosenoidal tiene la forma
 
 $$\hat{y} = a\cos(bx + c) + d$$
 
-Nuestro error es el error cuadrático medio (LSE) sobre un lote de datos $B$:
+Nuestro error es el error cuadrático medio (MSE) sobre un lote de datos $B$:
 
 $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^2$$
 
-1.1. **Derive a mano** las derivadas parciales de $L$ con respecto a $a$, $b$, $c$ y $d$: ese vector es el **gradiente**. Escríbalas en el documento (LaTeX o foto legible) y muestre el paso a paso con la regla de la cadena.
+1.1. **Derive la función de error y calcule el gradiente**, es decir, las derivadas parciales de $L$ con respecto a $a$, $b$, $c$ y $d$. Escríbalas en el documento.
+
+> **Ojo: la función es cíclica.** Como el coseno se repite, la función de error **no es convexa**: tiene muchos mínimos locales y el gradiente descendente puede quedarse atascado en uno de ellos. El gradiente solo funciona bien en una región donde la función es convexa, cerca del mínimo correcto. Por eso, tome primero **la parte de los datos en que la función es convexa** (por ejemplo, un tramo corto de $x$ que cubra uno o dos ciclos), ajuste ahí los parámetros y use esos valores como punto de partida para entrenar con todos los datos.
 
 1.2. **Implemente el algoritmo de gradiente descendente sin librerías**, que consiste en:
 
@@ -45,7 +47,7 @@ $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^
 - En cada epoch, tomar muestras aleatorias (mini‑lotes), calcular el gradiente con las derivadas del punto 1.1 y ajustar los valores anteriores con el *learning rate*: $\theta \leftarrow \theta - \eta \,\nabla L$.
 - Terminar cuando se alcanza el número de epochs.
 
-> **Pista para iniciar los valores.** La función de error **no es convexa** en $b$: si inicia $b$ muy lejos del valor real, el algoritmo se queda atascado en un mínimo local. Use la gráfica de los datos: el **período** $T$ es la distancia entre dos picos y $b \approx 2\pi/T$; la amplitud es $a \approx (\max - \min)/2$; el nivel es $d \approx$ promedio de $y$. Si la pérdida se queda alta, pruebe con 3 o 4 valores distintos de $c$ entre $-\pi$ y $\pi$ y quédese con el de menor error.
+> **Pista para iniciar los valores.** Si inicia $b$ muy lejos del valor real, el algoritmo se queda atascado en un mínimo local. Use la gráfica de los datos: el **período** $T$ es la distancia entre dos picos y $b \approx 2\pi/T$; la amplitud es $a \approx (\max - \min)/2$; el nivel es $d \approx$ promedio de $y$. Si la pérdida se queda alta, pruebe con 3 o 4 valores distintos de $c$ entre $-\pi$ y $\pi$ y quédese con el de menor error.
 
 1.3. Grafique los datos y la función aprendida en los epochs **10, 400, 1000 y 2000**, junto con una tabla de los valores de $a$, $b$, $c$ y $d$ en cada uno. Grafique también la curva de pérdida por epoch.
 
@@ -65,7 +67,7 @@ Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav",
 
 Colombia publica en [SECOP II](https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h) millones de contratos públicos. Cada contrato tiene un **objeto** en texto libre y un código de clasificación de bienes y servicios (UNSPSC). La entidad elige el código a mano y con frecuencia se equivoca. Un clasificador automático ayuda a auditar el gasto público y a detectar contratos mal clasificados.
 
-**Competencia de Kaggle:** [*Clasificar contratos SECOP II 2026*](https://www.kaggle.com/competitions/clasificar-contratos-secop-ii-2026) (privada: entre con el enlace de invitación del correo del curso). Hay 54.729 contratos de entrenamiento y 23.456 de prueba, todos firmados en 2025, con **15 categorías** (segmentos UNSPSC):
+**Competencia de Kaggle:** *Clasificar contratos SECOP II 2026*. La competencia es restringida: para participar, únase con este enlace de invitación: <https://www.kaggle.com/t/8c0bec55d0b2424aa2cccf0961d68362>. Hay 54.729 contratos de entrenamiento y 23.456 de prueba, todos firmados en 2025, con **15 categorías** (segmentos UNSPSC):
 
 | Columna | Descripción |
 |---|---|
@@ -77,32 +79,41 @@ Colombia publica en [SECOP II](https://www.datos.gov.co/Estad-sticas-Nacionales/
 
 La métrica de la competencia es el **F1 macro**: el promedio simple del F1 de cada clase. Las clases están desbalanceadas (`gestion_administrativa` tiene 3 veces más contratos que las demás). **Usted no tiene las etiquetas de test.** Separe un conjunto de validación estratificado (20%) de `train.csv` y úselo para comparar todos los modelos.
 
-2.1. **Exploración (sin librerías de NLP).**
+2.1. **Exploración.** En este punto puede usar las librerías que quiera (`pandas`, `nltk`, `spacy`, `matplotlib`, `seaborn`, etc.).
 
 - Cuente los documentos, las palabras totales y las palabras únicas (vocabulario) antes y después de normalizar: minúsculas, quitar tildes y puntuación.
-- Grafique la **ley de Zipf**: frecuencia contra rango en escala log‑log. ¿Qué porcentaje del vocabulario aparece una sola vez?
+- **Ley de Zipf.** En cualquier idioma, unas pocas palabras se usan muchísimo ("de", "la", "y") y la gran mayoría se usan muy poco. La ley de Zipf describe ese patrón: si ordena las palabras de la más frecuente a la menos frecuente, la palabra en la posición $r$ (su **rango**) aparece aproximadamente $f(r) \approx C / r$ veces, donde $C$ es la frecuencia de la palabra más común. Es decir, la segunda palabra aparece más o menos la mitad de veces que la primera, la tercera un tercio, la décima un décimo, y así sucesivamente. Si se toma logaritmo a ambos lados, $\log f(r) \approx \log C - \log r$: en una gráfica con **ambos ejes en escala logarítmica**, los puntos forman casi una **línea recta con pendiente cercana a $-1$**.
+
+  Haga la gráfica de frecuencia contra rango en escala log‑log, ajuste la recta y reporte la pendiente. ¿Se cumple la ley en estos contratos? ¿En qué parte de la gráfica se aleja de la recta?
+
+  > **Pista.** Normalice los textos, sepárelos en palabras y cuente cuántas veces aparece cada una en todo el conjunto, por ejemplo con `collections.Counter` o con `pd.Series(palabras).value_counts()`, que ya las devuelve ordenadas de mayor a menor. El rango es la posición en esa lista: `rango = np.arange(1, len(frecuencias) + 1)`. Grafique con `plt.loglog(rango, frecuencias)` y obtenga la pendiente con `np.polyfit(np.log(rango), np.log(frecuencias), 1)`.
+- ¿Qué porcentaje de las palabras del vocabulario aparece **una sola vez** en todo el conjunto? Estas palabras se llaman *hapax*. Dé 10 ejemplos y comente qué son (errores de digitación, nombres propios, códigos…) y qué implica esto para el tamaño del vocabulario de los modelos.
 - Grafique la distribución de la longitud del objeto por categoría y la distribución de las clases.
 - Cuente cuántos objetos están **duplicados o casi duplicados** dentro de train, es decir, iguales después de quitar números y puntuación. ¿Por qué los duplicados entre train y validación inflan la métrica? Decida qué hacer con ellos y justifíquelo.
 
 2.2. **Stop words.** Identifique las palabras más frecuentes. Construya su lista de stop words combinando la lista de `nltk` en español con palabras propias del dominio que no aportan información ("prestar", "servicios", "contrato", "municipio"…). Para decidir cuáles agregar, use la información de cada palabra respecto a la categoría, no solo su frecuencia. Por ejemplo, compare la entropía de la distribución de categorías de los documentos que contienen la palabra. Muestre las 20 palabras más y menos informativas.
 
-2.3. **TF‑IDF disperso sin librerías.** La matriz de términos densa de este conjunto ocupa más de **7 GB** en `float64` y no cabe en la RAM de un computador personal ni de Colab. Implemente TF‑IDF con `scipy.sparse.csr_matrix`:
+2.3. **TF‑IDF sin librerías.** Tome una **muestra de 2.000 contratos** de su partición de entrenamiento e implemente TF‑IDF solo con `numpy` y `pandas`:
 
-- **Ajuste solo con train:** construya el vocabulario y el vector IDF con la partición de entrenamiento.
+- Construya el vocabulario y el vector IDF con la muestra.
 - $\text{TF}_{ij} = \dfrac{\#\text{ veces que la palabra } j \text{ aparece en el documento } i}{\#\text{ palabras del documento } i}$
-- $\text{IDF}_j = \log\dfrac{1 + m}{1 + \#\text{documentos con la palabra } j} + 1$, donde $m$ es el número de documentos de entrenamiento.
+- $\text{IDF}_j = \log\dfrac{1 + m}{1 + \#\text{documentos con la palabra } j} + 1$, donde $m$ es el número de documentos de la muestra.
 - $\text{TFIDF} = \text{TF} \cdot \text{diag}(\text{IDF})$, normalizado por fila con norma L2.
-- **Transforme validación y test** con el vocabulario y el IDF de train. Las palabras nuevas se ignoran.
 
-Verifique que su matriz coincide con `TfidfVectorizer` de sklearn configurado de forma equivalente (diferencia máxima < $10^{-8}$). Reporte la memoria de su matriz dispersa y la de la densa equivalente, y la **densidad**: el porcentaje de celdas distintas de cero. Repita con unigramas + bigramas: ¿cómo cambian el tamaño del vocabulario y la memoria?
+Verifique que su matriz coincide con `TfidfVectorizer` de sklearn configurado de forma equivalente (diferencia máxima < $10^{-8}$). Muestre las 10 palabras con mayor TF‑IDF de 3 contratos y comente si describen bien el contrato.
 
 > En la versión anterior de esta tarea se calculaba el TF‑IDF con todos los datos antes de dividir. Aquí eso **no se acepta**: explique en sus palabras por qué es fuga de información.
 
-2.4. **Modelos.** Entrene y compare como mínimo los siguientes modelos:
+2.4. **Modelos.** En este punto **sí puede usar librerías** (`sklearn`, `keras`, etc.) y debe trabajar con una **muestra de textos más grande** que la del punto 2.3: idealmente toda la partición de entrenamiento.
 
-a. **Regresión logística** sobre su TF‑IDF. Ajuste `C` con validación cruzada y compare con y sin `class_weight="balanced"`.
+- Construya el TF‑IDF con `TfidfVectorizer` de sklearn, **ajustado solo con la partición de entrenamiento** y aplicado después a validación y test.
+- Use los parámetros `min_df` y `max_df` para **reducir el número de palabras del vocabulario**. `min_df` elimina las palabras que aparecen en muy pocos documentos (por ejemplo, `min_df=3`). `max_df` elimina las que aparecen en casi todos (por ejemplo, `max_df=0.5`). Reporte el tamaño del vocabulario antes y después de aplicarlos, y explique cómo los eligió.
 
-b. **Random forest.** Un random forest sobre 90.000 columnas dispersas es lento y pierde información. Reduzca primero la dimensión con **SVD truncado** (`TruncatedSVD`, 100–300 componentes; es el análisis semántico latente, LSA) y entrene el bosque sobre esa representación. Relacione el SVD truncado con el PCA de la Tarea 1: ¿por qué aquí no se centra la matriz? ¿Cuánta varianza explican los componentes?
+Entrene y compare como mínimo los siguientes modelos:
+
+a. **Regresión logística** sobre TF‑IDF. Ajuste `C` con validación cruzada y compare con y sin `class_weight="balanced"`.
+
+b. **Random forest.** Un random forest sobre miles de columnas dispersas es lento y pierde información. Reduzca primero la dimensión con **SVD truncado** (`TruncatedSVD`, 100–300 componentes; es el análisis semántico latente, LSA) y entrene el bosque sobre esa representación. Relacione el SVD truncado con el PCA de la Tarea 1: ¿por qué aquí no se centra la matriz? ¿Cuánta varianza explican los componentes?
 
 c. **LSTM o GRU bidireccional** con capa de *embedding* entrenada desde cero, como en el parcial. Justifique el tamaño del vocabulario y la longitud máxima de secuencia con lo encontrado en el punto 2.1. Use *early stopping* sobre validación y grafique las curvas de pérdida de train y validación.
 
@@ -139,7 +150,7 @@ Como referencia, la línea base del profesor aparece en el leaderboard: para la 
 | Punto | Peso |
 |---|---|
 | 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envío a Kaggle) | 20% |
-| 2.1–2.3 Exploración, stop words y TF‑IDF disperso sin fuga | 20% |
+| 2.1–2.3 Exploración, stop words y TF‑IDF sin librerías | 20% |
 | 2.4–2.5 Modelos, métricas e interpretación | 25% |
 | 2.6 Envíos a Kaggle | 15% |
 | 3. Leaderboard privado (proporcional al mejor puntaje del curso) | 20% |
