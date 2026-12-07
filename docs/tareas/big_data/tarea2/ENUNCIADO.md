@@ -1,14 +1,14 @@
 ---
-title: "Tarea 2 – Gradiente descendente y clasificación de texto a escala"
+title: "Tarea 2 – Gradiente descendente y clasificación de texto"
 ---
 
 **Tarea #:** 2 (Machine learning 1. Especialización de Big Data y Analytics)
 
-**Tema:** Optimización por gradiente descendente y clasificación de texto con datos reales a escala (TF‑IDF disperso, modelos lineales, árboles, LSTM)
+**Tema:** Optimización por gradiente descendente y clasificación de texto con datos reales (TF‑IDF disperso, modelos lineales, árboles, LSTM)
 
 **Fecha de entrega:** martes 15 de diciembre de 2026, 11:59 pm (hora de Colombia). Es la misma fecha de cierre de las dos competencias de Kaggle.
 
-**Objetivo:** Derivar e implementar desde cero el algoritmo de gradiente descendente para encontrar los parámetros de una señal. Construir un pipeline de clasificación de texto sobre ~78.000 contratos públicos reales (SECOP II), sin fuga de información, con representaciones dispersas que escalen. Comparar con rigor modelos lineales, de árboles y redes recurrentes.
+**Objetivo:** Derivar e implementar desde cero el algoritmo de gradiente descendente para encontrar los parámetros de una señal. Construir un pipeline de clasificación de texto sobre ~78.000 contratos públicos reales (SECOP II), sin fuga de información y con representaciones dispersas. Comparar con rigor modelos lineales, de árboles y redes recurrentes.
 
 **Entrega:** En el mismo repositorio de la Tarea 1 debe existir una carpeta llamada **tarea 2**, que a su vez debe incluir una carpeta **doc** con este documento con todas las respuestas, interpretaciones y gráficos. También debe incluir una carpeta **src** con los notebooks y el código utilizado. El audio generado (punto 1.5) va en la carpeta **tarea 2**. La cuenta **jdramirez** debe seguir siendo colaboradora del proyecto. Antes de que termine el día de entrega, envíe un correo electrónico con el commit que desea que sea calificado y su **nombre de usuario en Kaggle**. Las entregas por otro medio tienen una reducción de 0,5 puntos.
 
@@ -17,6 +17,7 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto a escala"
 - Todo el trabajo se hace en Python. Donde dice **"sin librerías"**, solo puede usar `numpy`, `scipy.sparse` y `pandas`. No puede usar `scipy.optimize`, `sklearn`, `torch.autograd` ni equivalentes para ese punto. Después puede usar la librería para **verificar** su resultado.
 - Fije la semilla (`random_state`, `np.random.seed`, `tf.random.set_seed`) para que sus resultados se puedan reproducir.
 - Cada gráfico y cada tabla debe ir acompañado de una interpretación de 2 a 4 líneas. Un resultado sin interpretación vale la mitad.
+- **Los resultados de los puntos 1 y 2 se envían a Kaggle, un envío por cada modelo.** Cada modelo que entrene debe tener su envío en la competencia correspondiente, y en el documento debe aparecer el puntaje público que obtuvo. Un modelo sin envío en Kaggle no se califica.
 - En Kaggle tiene **5 envíos por día** en cada competencia. Al final debe **seleccionar 2 envíos** para el leaderboard privado.
 
 ---
@@ -48,7 +49,7 @@ $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^
 
 1.3. Grafique los datos y la función aprendida en los epochs **10, 400, 1000 y 2000**, junto con una tabla de los valores de $a$, $b$, $c$ y $d$ en cada uno. Grafique también la curva de pérdida por epoch.
 
-1.4. Pruebe **3 learning rates** distintos (uno muy pequeño, uno adecuado y uno muy grande) y muestre las 3 curvas de pérdida en una misma gráfica. ¿Qué pasa en cada caso?
+1.4. Pruebe **3 learning rates** distintos (uno muy pequeño, uno adecuado y uno muy grande) y muestre las 3 curvas de pérdida en una misma gráfica. ¿Qué pasa en cada caso? **Envíe a Kaggle la predicción de `test.csv` de cada uno de los 3 modelos** y haga una tabla con el learning rate, los parámetros $a, b, c, d$ aprendidos y el RMSE público de Kaggle.
 
 1.5. **Extrapolación y audio.** Con los parámetros aprendidos, cree la señal por un periodo más largo de tiempo:
 
@@ -56,11 +57,11 @@ $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^
 long_s = [y_predict(a, b, c, d, xi) for xi in np.arange(4 * np.pi, 20 * np.pi, 0.001)]
 ```
 
-Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav", 44100, np.array(long_s, dtype=np.float32))`. Si su computador tiene audio, escúchela con `sounddevice.play(long_s)`. Adjunte el audio en el GitHub y envíe a Kaggle la predicción del archivo `test.csv` con el formato `example_id,TARGET`.
+Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav", 44100, np.array(long_s, dtype=np.float32))`. Si su computador tiene audio, escúchela con `sounddevice.play(long_s)`. Adjunte el audio en el GitHub y envíe a Kaggle la predicción de `test.csv` de su mejor modelo con el formato `example_id,TARGET`. Muestre una captura del leaderboard con su puntaje.
 
 ---
 
-## 2. Clasificación de texto a escala: contratos públicos SECOP II (60%)
+## 2. Clasificación de texto: contratos públicos SECOP II (60%)
 
 Colombia publica en [SECOP II](https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h) millones de contratos públicos. Cada contrato tiene un **objeto** en texto libre y un código de clasificación de bienes y servicios (UNSPSC). La entidad elige el código a mano y con frecuencia se equivoca. Un clasificador automático ayuda a auditar el gasto público y a detectar contratos mal clasificados.
 
@@ -105,7 +106,7 @@ b. **Random forest.** Un random forest sobre 90.000 columnas dispersas es lento 
 
 c. **LSTM o GRU bidireccional** con capa de *embedding* entrenada desde cero, como en el parcial. Justifique el tamaño del vocabulario y la longitud máxima de secuencia con lo encontrado en el punto 2.1. Use *early stopping* sobre validación y grafique las curvas de pérdida de train y validación.
 
-Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase, matriz de confusión normalizada por fila, tiempo de entrenamiento y tiempo de predicción. Resuma todo en una tabla comparativa.
+Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase, matriz de confusión normalizada por fila, tiempo de entrenamiento y tiempo de predicción. **Envíe a Kaggle la predicción de `test.csv` de cada modelo.** Resuma todo en una tabla comparativa que incluya el F1 macro público de Kaggle.
 
 2.5. **Interpretación y análisis de errores.**
 
@@ -113,15 +114,9 @@ Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase,
 - ¿Cuáles son los dos pares de clases que más se confunden? Muestre 10 contratos mal clasificados de esos pares y discuta si el error es del modelo o de la **etiqueta**: recuerde que la entidad elige el código a mano.
 - ¿Qué clase es la más difícil y por qué?
 
-2.6. **Metadatos.** Agregue al mejor modelo de texto las variables `tipo_de_contrato`, `modalidad_de_contratacion`, `orden`, `sector` y $\log(1+\text{valor})$. Use *one‑hot* disperso y concatene con `scipy.sparse.hstack`. ¿Cuánto mejora el F1 macro? ¿Es legítimo usar estas variables si el objetivo es clasificar un contrato en el momento en que se registra?
+2.6. **Metadatos.** Agregue al mejor modelo de texto las variables `tipo_de_contrato`, `modalidad_de_contratacion`, `orden`, `sector` y $\log(1+\text{valor})$. Use *one‑hot* disperso y concatene con `scipy.sparse.hstack`. ¿Cuánto mejora el F1 macro? ¿Es legítimo usar estas variables si el objetivo es clasificar un contrato en el momento en que se registra? Envíe también este modelo a Kaggle.
 
-2.7. **Escalabilidad.** SECOP II tiene más de **5,7 millones** de contratos y no caben en memoria con su TF‑IDF.
-
-- Implemente un entrenamiento **por bloques**: lea `train.csv` con `pd.read_csv(..., chunksize=5000)`, use `HashingVectorizer` (sin vocabulario, memoria constante) y `SGDClassifier(loss="log_loss")` con `partial_fit`. Compare su F1 macro y su memoria pico con el modelo del punto 2.4a.
-- Haga una **curva de aprendizaje**: entrene la regresión logística con el 5%, 10%, 25%, 50% y 100% de train y grafique el F1 macro de validación y el tiempo de entrenamiento. ¿Vale la pena conseguir más datos?
-- En máximo media página, describa cómo entrenaría y serviría este clasificador sobre los 5,7 millones de contratos, con una actualización diaria (por ejemplo con Spark MLlib o Dask). ¿Qué partes del pipeline son paralelizables?
-
-2.8. **Kaggle.** Envíe a Kaggle las predicciones de **al menos 3 modelos distintos** con el formato `id,categoria`. En una tabla, compare el F1 macro de validación con el puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
+2.7. **Kaggle.** Debe haber en Kaggle **un envío por cada modelo** (como mínimo 4: regresión logística, random forest, LSTM/GRU y regresión logística con metadatos), con el formato `id,categoria`. En una tabla, compare el F1 macro de validación de cada modelo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
 
 **Bono (+0,5 sobre la nota de la tarea, máximo 5,0):** use un modelo *transformer* preentrenado en español o multilingüe. Puede afinar (*fine‑tuning*) `dccuchile/bert-base-spanish-wwm-cased` o `distilbert-base-multilingual-cased`, o usar embeddings de `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con una regresión logística. Compare con los modelos anteriores en F1 macro, tiempo y costo de cómputo. ¿La mejora justifica el costo?
 
@@ -145,10 +140,10 @@ La línea base del profesor aparece en el leaderboard: para la señal es un cose
 
 | Punto | Peso |
 |---|---|
-| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación y audio) | 30% |
+| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envíos a Kaggle) | 30% |
 | 2.1–2.3 Exploración, stop words y TF‑IDF disperso sin fuga | 20% |
 | 2.4–2.5 Modelos, métricas e interpretación | 25% |
-| 2.6–2.8 Metadatos, escalabilidad y Kaggle | 15% |
+| 2.6–2.7 Metadatos y envíos a Kaggle | 15% |
 | 3. Leaderboard privado | 10% |
 
 *Fuente de los datos:* «SECOP II – Contratos Electrónicos» (conjunto `jbjy-vk9h`), Agencia Nacional de Contratación Pública – Colombia Compra Eficiente, publicado en datos.gov.co (https://www.datos.gov.co/d/jbjy-vk9h), contratos firmados en 2025, consultado el 5 de diciembre de 2026. Licencia Creative Commons Atribución‑CompartirIgual 4.0 (CC BY‑SA 4.0): los archivos de la competencia son una obra derivada y se comparten con la misma licencia. Solo se incluyen columnas sin datos personales; los números de 6 o más dígitos del texto se reemplazaron por `#`. Uso académico.
