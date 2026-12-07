@@ -22,7 +22,7 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto"
 
 ---
 
-## 1. Gradiente descendente: descubrir la señal (30%)
+## 1. Gradiente descendente: descubrir la señal (20%)
 
 Estaba en un parque de la ciudad y escuché un ruido constante. Tomé el celular y grabé el sonido, pero la grabación tiene **ruido** y solo cubre el intervalo $x \in [0, 4\pi)$. El objetivo es encontrar la señal y **extrapolarla** al intervalo $[4\pi, 20\pi)$.
 
@@ -116,21 +116,21 @@ Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase,
 
 2.6. **Kaggle.** Debe haber en Kaggle **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU), con el formato `id,categoria`. En una tabla, compare el F1 macro de validación de cada algoritmo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
 
-**El mejor resultado del leaderboard privado de esta competencia recibe +0,2 en la nota del punto 2.**
 
 ---
 
-## 3. Competencias de Kaggle (10%)
+## 3. Competencias de Kaggle (20%)
 
-La nota se calcula con el **leaderboard privado** de cada competencia, de 5% cada una:
+La nota se calcula con el **leaderboard privado** de cada competencia, 10% cada una. **El envío con el máximo puntaje recibe 5,0** y los demás reciben una nota proporcional a ese máximo:
 
-| Posición | Nota |
+| Competencia | Nota |
 |---|---|
-| Supera la línea base del profesor | 5,0 |
-| Queda por debajo de la línea base pero supera el envío de ejemplo | 3,5 |
-| Solo envía el ejemplo o no envía | 0 |
+| Señal (RMSE, menor es mejor) | $5{,}0 \times \dfrac{\text{mejor RMSE del curso}}{\text{su RMSE}}$ |
+| SECOP II (F1 macro, mayor es mejor) | $5{,}0 \times \dfrac{\text{su F1 macro}}{\text{mejor F1 macro del curso}}$ |
 
-La línea base del profesor aparece en el leaderboard: para la señal es un coseno ajustado con gradiente descendente pero con pocas iteraciones (RMSE ≈ 0,70), y para SECOP es una regresión logística con TF‑IDF de unigramas. **Si su código no reproduce el puntaje que envió a Kaggle (±0,01), no recibe esta nota.**
+Quien no envía, o solo envía el archivo de ejemplo, saca 0 en esa competencia.
+
+Como referencia, la línea base del profesor aparece en el leaderboard: para la señal es un coseno ajustado con gradiente descendente pero con pocas iteraciones (RMSE ≈ 0,70), y para SECOP es una regresión logística con TF‑IDF de unigramas. **Si su código no reproduce el puntaje que envió a Kaggle (±0,01), no recibe esta nota.**
 
 ---
 
@@ -138,10 +138,10 @@ La línea base del profesor aparece en el leaderboard: para la señal es un cose
 
 | Punto | Peso |
 |---|---|
-| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envío a Kaggle) | 30% |
+| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envío a Kaggle) | 20% |
 | 2.1–2.3 Exploración, stop words y TF‑IDF disperso sin fuga | 20% |
 | 2.4–2.5 Modelos, métricas e interpretación | 25% |
 | 2.6 Envíos a Kaggle | 15% |
-| 3. Leaderboard privado | 10% |
+| 3. Leaderboard privado (proporcional al mejor puntaje del curso) | 20% |
 
 *Fuente de los datos:* «SECOP II – Contratos Electrónicos» (conjunto `jbjy-vk9h`), Agencia Nacional de Contratación Pública – Colombia Compra Eficiente, publicado en datos.gov.co (https://www.datos.gov.co/d/jbjy-vk9h), contratos firmados en 2025, consultado el 5 de diciembre de 2026. Licencia Creative Commons Atribución‑CompartirIgual 4.0 (CC BY‑SA 4.0): los archivos de la competencia son una obra derivada y se comparten con la misma licencia. Solo se incluyen columnas sin datos personales; los números de 6 o más dígitos del texto se reemplazaron por `#`. Uso académico.
