@@ -116,7 +116,7 @@ Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase,
 
 2.6. **Kaggle.** Debe haber en Kaggle **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU), con el formato `id,categoria`. En una tabla, compare el F1 macro de validación de cada algoritmo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
 
-**Bono (+0,5 sobre la nota de la tarea, máximo 5,0):** use un modelo *transformer* preentrenado en español o multilingüe. Puede afinar (*fine‑tuning*) `dccuchile/bert-base-spanish-wwm-cased` o `distilbert-base-multilingual-cased`, o usar embeddings de `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con una regresión logística. Compare con los modelos anteriores en F1 macro, tiempo y costo de cómputo. ¿La mejora justifica el costo?
+**El mejor resultado del leaderboard privado de esta competencia recibe +0,2 en la nota del punto 2.**
 
 ---
 
