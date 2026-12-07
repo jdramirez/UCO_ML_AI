@@ -114,9 +114,7 @@ Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase,
 - ¿Cuáles son los dos pares de clases que más se confunden? Muestre 10 contratos mal clasificados de esos pares y discuta si el error es del modelo o de la **etiqueta**: recuerde que la entidad elige el código a mano.
 - ¿Qué clase es la más difícil y por qué?
 
-2.6. **Metadatos.** Agregue al mejor modelo de texto las variables `tipo_de_contrato`, `modalidad_de_contratacion`, `orden`, `sector` y $\log(1+\text{valor})$. Use *one‑hot* disperso y concatene con `scipy.sparse.hstack`. ¿Cuánto mejora el F1 macro? ¿Es legítimo usar estas variables si el objetivo es clasificar un contrato en el momento en que se registra?
-
-2.7. **Kaggle.** Debe haber en Kaggle **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU), con el formato `id,categoria`. Puede enviar también el modelo con metadatos. En una tabla, compare el F1 macro de validación de cada algoritmo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
+2.6. **Kaggle.** Debe haber en Kaggle **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU), con el formato `id,categoria`. En una tabla, compare el F1 macro de validación de cada algoritmo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
 
 **Bono (+0,5 sobre la nota de la tarea, máximo 5,0):** use un modelo *transformer* preentrenado en español o multilingüe. Puede afinar (*fine‑tuning*) `dccuchile/bert-base-spanish-wwm-cased` o `distilbert-base-multilingual-cased`, o usar embeddings de `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con una regresión logística. Compare con los modelos anteriores en F1 macro, tiempo y costo de cómputo. ¿La mejora justifica el costo?
 
@@ -143,7 +141,7 @@ La línea base del profesor aparece en el leaderboard: para la señal es un cose
 | 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envío a Kaggle) | 30% |
 | 2.1–2.3 Exploración, stop words y TF‑IDF disperso sin fuga | 20% |
 | 2.4–2.5 Modelos, métricas e interpretación | 25% |
-| 2.6–2.7 Metadatos y envíos a Kaggle | 15% |
+| 2.6 Envíos a Kaggle | 15% |
 | 3. Leaderboard privado | 10% |
 
 *Fuente de los datos:* «SECOP II – Contratos Electrónicos» (conjunto `jbjy-vk9h`), Agencia Nacional de Contratación Pública – Colombia Compra Eficiente, publicado en datos.gov.co (https://www.datos.gov.co/d/jbjy-vk9h), contratos firmados en 2025, consultado el 5 de diciembre de 2026. Licencia Creative Commons Atribución‑CompartirIgual 4.0 (CC BY‑SA 4.0): los archivos de la competencia son una obra derivada y se comparten con la misma licencia. Solo se incluyen columnas sin datos personales; los números de 6 o más dígitos del texto se reemplazaron por `#`. Uso académico.
