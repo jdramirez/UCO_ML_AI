@@ -25,7 +25,7 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto a escala"
 
 Estaba en un parque de la ciudad y escuché un ruido constante. Tomé el celular y grabé el sonido, pero la grabación tiene **ruido** y solo cubre el intervalo $x \in [0, 4\pi)$. El objetivo es encontrar la señal y **extrapolarla** al intervalo $[4\pi, 20\pi)$.
 
-**Competencia de Kaggle:** *Descubrir la señal – Big Data 2026* (enlace de invitación en el correo del curso). Descargue `train.csv` (`id, x, y`) y `test.csv` (`id, x`). La métrica es **RMSE**.
+**Competencia de Kaggle:** [*Descubrir senal sonido 2026*](https://www.kaggle.com/competitions/descubrir-senal-sonido-2026) (privada: entre con el enlace de invitación del correo del curso). Descargue `train.csv` (`example_id, x, TARGET`, donde `TARGET` es $y$) y `test.csv` (`example_id, x`). La métrica es **RMSE**.
 
 Cualquier sonido cosenoidal tiene la forma
 
@@ -56,7 +56,7 @@ $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^
 long_s = [y_predict(a, b, c, d, xi) for xi in np.arange(4 * np.pi, 20 * np.pi, 0.001)]
 ```
 
-Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav", 44100, np.array(long_s, dtype=np.float32))`. Si su computador tiene audio, escúchela con `sounddevice.play(long_s)`. Adjunte el audio en el GitHub y envíe a Kaggle la predicción del archivo `test.csv` con el formato `id,y`.
+Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav", 44100, np.array(long_s, dtype=np.float32))`. Si su computador tiene audio, escúchela con `sounddevice.play(long_s)`. Adjunte el audio en el GitHub y envíe a Kaggle la predicción del archivo `test.csv` con el formato `example_id,TARGET`.
 
 ---
 
@@ -64,7 +64,7 @@ Dibuje la señal y guárdela como audio con `scipy.io.wavfile.write("senal.wav",
 
 Colombia publica en [SECOP II](https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h) millones de contratos públicos. Cada contrato tiene un **objeto** en texto libre y un código de clasificación de bienes y servicios (UNSPSC). La entidad elige el código a mano y con frecuencia se equivoca. Un clasificador automático ayuda a auditar el gasto público y a detectar contratos mal clasificados.
 
-**Competencia de Kaggle:** *Clasificar contratos SECOP II – Big Data 2026* (enlace de invitación en el correo del curso). Hay 54.729 contratos de entrenamiento y 23.456 de prueba, todos firmados en 2025, con **15 categorías** (segmentos UNSPSC):
+**Competencia de Kaggle:** [*Clasificar contratos SECOP II 2026*](https://www.kaggle.com/competitions/clasificar-contratos-secop-ii-2026) (privada: entre con el enlace de invitación del correo del curso). Hay 54.729 contratos de entrenamiento y 23.456 de prueba, todos firmados en 2025, con **15 categorías** (segmentos UNSPSC):
 
 | Columna | Descripción |
 |---|---|
