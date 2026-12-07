@@ -1,0 +1,64 @@
+# Entorno del curso UCO ML/AI — Python 3.12
+#
+#   python3.12 -m venv venv312
+#   venv312/bin/pip install -r requirements.txt
+#   venv312/bin/python -m ipykernel install --user --name uco-ml-py312 --display-name "Python 3.12 (UCO ML)"
+#
+# Revisado con pip-audit (diciembre 2026). Todo está en la última versión posible, salvo lo que
+# bloquea el Mac Intel (x86_64):
+#   - PyTorch 2.2.2 y TensorFlow 2.16.2 son las últimas versiones con ruedas para Mac Intel.
+#     Ambas exigen numpy < 2 y Python <= 3.12; TensorFlow 2.16 exige además protobuf < 5.
+#   - transformers 4.57 es la última serie que funciona con torch 2.2.
+#   Estos tres paquetes (torch, protobuf, transformers) tienen vulnerabilidades conocidas que no se
+#   pueden corregir en Mac Intel. Para reducir el riesgo:
+#     * cargar solo modelos en formato safetensors (nunca pytorch_model.bin ni torch.load de archivos ajenos);
+#     * no abrir modelos, pickles ni checkpoints de origen desconocido.
+# En Mac Apple Silicon, Linux o Colab: quitar los topes de numpy, torch, tensorflow, protobuf y transformers.
+#
+# El tablero de src/bigdata_parcial (streamlit) usa su propio requirements.txt: streamlit + TensorFlow 2.16
+# obligan a pillow < 13, que tiene vulnerabilidades corregidas en pillow 13.
+
+# --- Base científica ---
+numpy>=1.26.4,<2
+pandas>=2.3
+scipy>=1.17
+scikit-learn>=1.9
+statsmodels>=0.15
+joblib>=1.6
+
+# --- Visualización ---
+matplotlib>=3.11
+seaborn>=0.13.2
+plotly>=7.2
+kaleido>=1.5             # exportar figuras de plotly a PNG (la primera vez: plotly_get_chrome)
+bokeh>=3.10
+networkx>=3.7
+graphviz>=0.21
+
+# --- Deep learning ---
+torch==2.2.2
+tensorflow==2.16.2
+protobuf>=4.25.9,<5      # tope que impone TensorFlow 2.16
+keras==3.15.0            # sin vulnerabilidades conocidas. 3.16+ exige numpy 2 (model.save falla con numpy 1.x)
+                         # y torch >= 2.6 para el backend PyTorch: en Mac Intel usar KERAS_BACKEND=tensorflow
+tf-keras==2.16.0         # Keras 2 "legado", para notebooks antiguos (keras.preprocessing.text, etc.)
+transformers>=4.57.6,<4.58   # última serie compatible con torch 2.2.2
+huggingface_hub>=0.36,<1.0   # la serie 1.x exige transformers 5
+tokenizers>=0.22,<=0.23.0
+safetensors>=0.8
+accelerate>=1.15
+
+# --- Texto, datos e imágenes ---
+nltk>=3.10
+beautifulsoup4>=4.15
+requests>=2.34
+urllib3>=2.8
+openpyxl>=3.1.5
+pillow>=13.0
+opencv-python>=4.10,<4.11    # 4.11+ exige numpy 2
+
+# --- Jupyter ---
+jupyter>=1.1
+ipykernel>=7.4
+ipywidgets>=8.1
+tornado>=6.6

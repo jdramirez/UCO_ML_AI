@@ -5,3 +5,4 @@ src/notebook/data/*
 .DS_Store*
 venv/*
 solucion/tarea 4/data/oob_pred.csv
+venv312/*
