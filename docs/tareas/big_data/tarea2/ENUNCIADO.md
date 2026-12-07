@@ -17,7 +17,7 @@ title: "Tarea 2 – Gradiente descendente y clasificación de texto"
 - Todo el trabajo se hace en Python. Donde dice **"sin librerías"**, solo puede usar `numpy`, `scipy.sparse` y `pandas`. No puede usar `scipy.optimize`, `sklearn`, `torch.autograd` ni equivalentes para ese punto. Después puede usar la librería para **verificar** su resultado.
 - Fije la semilla (`random_state`, `np.random.seed`, `tf.random.set_seed`) para que sus resultados se puedan reproducir.
 - Cada gráfico y cada tabla debe ir acompañado de una interpretación de 2 a 4 líneas. Un resultado sin interpretación vale la mitad.
-- **Los resultados de los puntos 1 y 2 se envían a Kaggle, un envío por cada modelo.** Cada modelo que entrene debe tener su envío en la competencia correspondiente, y en el documento debe aparecer el puntaje público que obtuvo. Un modelo sin envío en Kaggle no se califica.
+- **Los resultados de los puntos 1 y 2 se envían a Kaggle.** En el punto 1 se hace un envío con su mejor modelo. En el punto 2 se hace **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU). En el documento debe aparecer el puntaje público de cada envío. Un resultado sin envío en Kaggle no se califica.
 - En Kaggle tiene **5 envíos por día** en cada competencia. Al final debe **seleccionar 2 envíos** para el leaderboard privado.
 
 ---
@@ -49,7 +49,7 @@ $$L(a,b,c,d) = \frac{1}{|B|}\sum_{i\in B}\left(y_i - a\cos(bx_i + c) - d\right)^
 
 1.3. Grafique los datos y la función aprendida en los epochs **10, 400, 1000 y 2000**, junto con una tabla de los valores de $a$, $b$, $c$ y $d$ en cada uno. Grafique también la curva de pérdida por epoch.
 
-1.4. Pruebe **3 learning rates** distintos (uno muy pequeño, uno adecuado y uno muy grande) y muestre las 3 curvas de pérdida en una misma gráfica. ¿Qué pasa en cada caso? **Envíe a Kaggle la predicción de `test.csv` de cada uno de los 3 modelos** y haga una tabla con el learning rate, los parámetros $a, b, c, d$ aprendidos y el RMSE público de Kaggle.
+1.4. Pruebe **3 learning rates** distintos (uno muy pequeño, uno adecuado y uno muy grande) y muestre las 3 curvas de pérdida en una misma gráfica. ¿Qué pasa en cada caso? Haga una tabla con el learning rate, los parámetros $a, b, c, d$ aprendidos y la pérdida final.
 
 1.5. **Extrapolación y audio.** Con los parámetros aprendidos, cree la señal por un periodo más largo de tiempo:
 
@@ -106,7 +106,7 @@ b. **Random forest.** Un random forest sobre 90.000 columnas dispersas es lento 
 
 c. **LSTM o GRU bidireccional** con capa de *embedding* entrenada desde cero, como en el parcial. Justifique el tamaño del vocabulario y la longitud máxima de secuencia con lo encontrado en el punto 2.1. Use *early stopping* sobre validación y grafique las curvas de pérdida de train y validación.
 
-Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase, matriz de confusión normalizada por fila, tiempo de entrenamiento y tiempo de predicción. **Envíe a Kaggle la predicción de `test.csv` de cada modelo.** Resuma todo en una tabla comparativa que incluya el F1 macro público de Kaggle.
+Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase, matriz de confusión normalizada por fila, tiempo de entrenamiento y tiempo de predicción. **Envíe a Kaggle la predicción de `test.csv` de cada algoritmo.** Resuma todo en una tabla comparativa que incluya el F1 macro público de Kaggle.
 
 2.5. **Interpretación y análisis de errores.**
 
@@ -114,9 +114,9 @@ Para cada modelo reporte: accuracy, **F1 macro**, precisión y recall por clase,
 - ¿Cuáles son los dos pares de clases que más se confunden? Muestre 10 contratos mal clasificados de esos pares y discuta si el error es del modelo o de la **etiqueta**: recuerde que la entidad elige el código a mano.
 - ¿Qué clase es la más difícil y por qué?
 
-2.6. **Metadatos.** Agregue al mejor modelo de texto las variables `tipo_de_contrato`, `modalidad_de_contratacion`, `orden`, `sector` y $\log(1+\text{valor})$. Use *one‑hot* disperso y concatene con `scipy.sparse.hstack`. ¿Cuánto mejora el F1 macro? ¿Es legítimo usar estas variables si el objetivo es clasificar un contrato en el momento en que se registra? Envíe también este modelo a Kaggle.
+2.6. **Metadatos.** Agregue al mejor modelo de texto las variables `tipo_de_contrato`, `modalidad_de_contratacion`, `orden`, `sector` y $\log(1+\text{valor})$. Use *one‑hot* disperso y concatene con `scipy.sparse.hstack`. ¿Cuánto mejora el F1 macro? ¿Es legítimo usar estas variables si el objetivo es clasificar un contrato en el momento en que se registra?
 
-2.7. **Kaggle.** Debe haber en Kaggle **un envío por cada modelo** (como mínimo 4: regresión logística, random forest, LSTM/GRU y regresión logística con metadatos), con el formato `id,categoria`. En una tabla, compare el F1 macro de validación de cada modelo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
+2.7. **Kaggle.** Debe haber en Kaggle **un envío por cada algoritmo** (regresión logística, random forest y LSTM/GRU), con el formato `id,categoria`. Puede enviar también el modelo con metadatos. En una tabla, compare el F1 macro de validación de cada algoritmo con su puntaje público de Kaggle. ¿Coinciden? Si no coinciden, ¿por qué? Seleccione sus 2 envíos finales y justifique la elección.
 
 **Bono (+0,5 sobre la nota de la tarea, máximo 5,0):** use un modelo *transformer* preentrenado en español o multilingüe. Puede afinar (*fine‑tuning*) `dccuchile/bert-base-spanish-wwm-cased` o `distilbert-base-multilingual-cased`, o usar embeddings de `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con una regresión logística. Compare con los modelos anteriores en F1 macro, tiempo y costo de cómputo. ¿La mejora justifica el costo?
 
@@ -140,7 +140,7 @@ La línea base del profesor aparece en el leaderboard: para la señal es un cose
 
 | Punto | Peso |
 |---|---|
-| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envíos a Kaggle) | 30% |
+| 1. Gradiente descendente (derivadas, algoritmo, gráficas por epoch, learning rate, extrapolación, audio y envío a Kaggle) | 30% |
 | 2.1–2.3 Exploración, stop words y TF‑IDF disperso sin fuga | 20% |
 | 2.4–2.5 Modelos, métricas e interpretación | 25% |
 | 2.6–2.7 Metadatos y envíos a Kaggle | 15% |
