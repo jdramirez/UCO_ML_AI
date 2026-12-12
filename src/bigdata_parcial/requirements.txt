@@ -1,4 +1,6 @@
 streamlit>=1.50
+# starlette 1.8+ rompe el middleware gzip de Streamlit 1.60: las imagenes de st.image no cargan
+starlette>=0.40,<1.8
 pandas>=1.5
 numpy>=1.23
 scikit-learn>=1.2
