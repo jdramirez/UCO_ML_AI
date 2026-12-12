@@ -1,0 +1,24 @@
+{
+  "clases": [
+    "personas",
+    "producto",
+    "descuento"
+  ],
+  "img_size": [
+    224,
+    224
+  ],
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "num_clases": 3,
+  "total_imagenes_train": 992,
+  "conteo_clases": {
+    "producto": 362,
+    "personas": 354,
+    "descuento": 276
+  },
+  "ruta_train": "../data/imagenes/train"
+}
