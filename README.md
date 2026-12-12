@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Estadistica 3, UCO - Jose Daniel Ramirez Soto 02-2023
 
 Clase para los estudiantes de la Universidad Catolica de Oriente.
@@ -97,3 +98,6 @@ Aplicaciones practicas de los algoritmos en datos no estructurados como imagenes
  * Robert, James, Trevor, Gareth, Daniela, Witten, Hastie, Tibshirani(2021). An Introduction to Statistical Learning: with Applications in R. Springer
  * Andreas Mueller ML class, https://youtu.be/d79mzijMAw0
  * https://hastie.su.domains/ISLP/ISLP_website.pdf
+=======
+# UCO_ML_AI
+>>>>>>> a47c8490 (Create README.md)
