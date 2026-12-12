@@ -7,7 +7,8 @@ ENTRENADOS = BASE / "modelos" / "entrenados"
 EJEMPLOS = BASE / "ejemplos_para_subir"
 
 # --- Modelo 1: CNN de tipo de imagen
-CNN_MODELO = [ENTRENADOS / "cnn_imagenes.keras", ENTRENADOS / "cnn_imagenes.h5"]
+CNN_MODELO = [ENTRENADOS / "cnn_imagenes.keras", ENTRENADOS / " en la terminal"
+""]
 CNN_CONFIG = ENTRENADOS / "cnn_config.json"
 
 # --- Modelo 2: tipo de mensaje del texto del anuncio
